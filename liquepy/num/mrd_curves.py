@@ -148,7 +148,7 @@ def calc_min_damping_via_menq_2003(c_u, d_50, p_eff, p_atm=101.0e3):
 
     """
 
-    return (0.55 * c_u**0.1 * d_mean**-0.3 * (p_eff / p_atm) ** -0.08) / 100
+    return (0.55 * c_u**0.1 * d_50**-0.3 * (p_eff / p_atm) ** -0.08) / 100
 
 
 def calc_alpha_via_menq_2003(p_eff, p_atm=101.0e3):
@@ -158,4 +158,4 @@ def calc_alpha_via_menq_2003(p_eff, p_atm=101.0e3):
     :param p_eff:
     :return:
     """
-    return 0.86 + 0.1 * np.log(p_eff / p_atm)
+    return 0.86 + 0.1 * np.log10(p_eff / p_atm)
