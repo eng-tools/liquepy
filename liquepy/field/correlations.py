@@ -78,7 +78,7 @@ def calc_relative_density_salgado_et_al_1997_cpt_values(q_c1n, c_dq=0.9):
     -------
     array_like
     """
-    return 0.465 * np.sqrt(q_c1n / c_dq) - 1.063
+    return 0.465 * (q_c1n / c_dq) ** 0.264 - 1.063
 
 
 def calc_relative_density_boulanger_et_al_2014_cpt_values(q_c1n, c_dq=0.9):
@@ -173,11 +173,16 @@ def est_shear_vel_hegazy_and_mayne_2006(q_c1n, i_c, esig_v0, p_a):
 
 
 def est_g_mod_robertson_2009(i_c, big_q, unit_weight):
-    """Set normalised shear modulus using Robertson (2009)."""
-    alpha_vs = 10 * (0.55 * i_c + 1.68)  # Eq 11 [m/s]
+    """
+    Shear modulus at one atmosphere using Robertson (2009).
+
+    :param unit_weight: soil unit weight in N/m3
+    :return: shear modulus in Pa
+    """
+    alpha_vs = 10 ** (0.55 * i_c + 1.68)  # Eq 11 [(m/s)^2]
     big_q = np.clip(big_q, 0.001, None)
     vs1 = (alpha_vs * big_q) ** 0.5  # Eq 9 [m/s]
-    return unit_weight * vs1**2
+    return unit_weight / 9.8 * vs1**2  # density * vs1^2
 
 
 def est_g0_mod_robertson_2009(i_c, big_q, unit_weight, esig_v, pa=101000, n=0.5):

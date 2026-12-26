@@ -100,12 +100,12 @@ def _calc_fixed_factor_safety_volumetric_strain(factor_of_safety, q_c1n_cs):
         if q_c1n_cs <= 80:
             e_v = 102 * q_c1n_cs**-0.82
         else:
-            e_v = 1609 * q_c1n_cs**-1.46
+            e_v = 1690 * q_c1n_cs**-1.46
     elif factor_of_safety == 0.9:
         if q_c1n_cs <= 60:
             e_v = 102 * q_c1n_cs**-0.82
         else:
-            e_v = 1403 * q_c1n_cs**-1.48
+            e_v = 1430 * q_c1n_cs**-1.48
     elif factor_of_safety == 1.0:
         e_v = 64 * q_c1n_cs**-0.93
     elif factor_of_safety == 1.1:

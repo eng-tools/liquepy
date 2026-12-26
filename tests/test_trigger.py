@@ -40,14 +40,19 @@ def test_single_calc_shear_strain():
     assert np.isclose(gamma_inc, 1.566e-2, rtol=0.001), gamma_inc
 
 
-def calc_volumetric_strain_zhang_2004():
+def test_calc_volumetric_strain_zhang_2002():
 
     fos = 0.686
     q_c1ncs = 89.667
-    e_inc = lq.trigger.calc_volumetric_strain_zhang_2004(fos, q_c1ncs)
-    assert np.isclose(e_inc, 2.5553, rtol=0.001), e_inc
+    e_inc = lq.trigger.calc_volumetric_strain_zhang_2002(fos, q_c1ncs)
+    assert np.isclose(e_inc, 2.5553e-2, rtol=0.001), e_inc
+    # Zhang et al. (2002) Eqs A7 and A9
+    e_inc = lq.trigger.calc_volumetric_strain_zhang_2002(0.8, 100.0)
+    assert np.isclose(e_inc, 2.0318e-2, rtol=0.001), e_inc
+    e_inc = lq.trigger.calc_volumetric_strain_zhang_2002(0.9, 100.0)
+    assert np.isclose(e_inc, 1.5680e-2, rtol=0.001), e_inc
 
 
 if __name__ == "__main__":
     # test_single_calc_shear_strain()
-    test_calc_volumetric_strain()
+    test_calc_volumetric_strain_zhang_2002()
